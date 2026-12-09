@@ -1,0 +1,156 @@
+:root {
+  --putih: #ffffff;
+  --langit-50: #f0f9ff;
+  --langit-100: #e0f2fe;
+  --langit-200: #bae6fd;
+  --langit-400: #38bdf8;
+  --langit-500: #0ea5e9;
+  --langit-700: #0369a1;
+  --teks: #0c4a6e;
+  --abu: #5b7a8f;
+  --masuk: #0d9488;
+  --keluar: #e0566b;
+  --lebar-sidebar: 250px;
+  --bayangan: 0 6px 18px rgba(14, 116, 180, 0.12);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  background: var(--langit-50);
+  color: var(--teks);
+  line-height: 1.6;
+}
+h1 { font-size: 1.9rem; margin-bottom: 6px; }
+h2 { font-size: 1.15rem; margin-bottom: 14px; }
+.sub { color: var(--abu); margin-bottom: 22px; }
+
+.sidebar {
+  position: fixed; top: 0; left: 0; bottom: 0;
+  width: var(--lebar-sidebar);
+  background: linear-gradient(180deg, var(--langit-500), var(--langit-700));
+  color: var(--putih);
+  display: flex; flex-direction: column;
+  padding: 26px 16px;
+  z-index: 20;
+}
+.brand { padding: 0 10px 24px; border-bottom: 1px solid rgba(255, 255, 255, 0.3); }
+.brand-nama { display: block; font-size: 1.7rem; font-weight: bold; }
+.brand small { opacity: 0.85; }
+
+#menu { display: flex; flex-direction: column; gap: 6px; margin-top: 22px; }
+.nav-btn {
+  text-align: left; border: none; cursor: pointer; font: inherit;
+  padding: 11px 14px; border-radius: 12px;
+  background: transparent; color: var(--putih);
+  transition: background 0.2s;
+}
+.nav-btn:hover { background: rgba(255, 255, 255, 0.18); }
+.nav-btn.aktif { background: var(--putih); color: var(--langit-700); font-weight: bold; }
+.nav-btn:focus-visible, .btn:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--langit-400); outline-offset: 2px;
+}
+
+.saldo-box {
+  margin-top: auto; margin-bottom: 12px; padding: 14px; border-radius: 12px;
+  background: var(--putih); color: var(--langit-700);
+  display: flex; flex-direction: column;
+}
+.saldo-box span { font-size: 0.85rem; }
+.saldo-box strong { font-size: 1.3rem; }
+
+.profil {
+  padding: 14px; border-radius: 12px;
+  background: rgba(255, 255, 255, 0.15);
+  display: flex; flex-direction: column; font-size: 0.85rem;
+}
+.profil strong { font-size: 0.95rem; }
+
+.menu-toggle {
+  display: none; position: fixed; top: 12px; left: 12px; z-index: 30;
+  border: none; border-radius: 10px; padding: 8px 13px; font-size: 1.3rem;
+  background: var(--langit-500); color: var(--putih); cursor: pointer;
+  box-shadow: var(--bayangan);
+}
+
+.konten { margin-left: var(--lebar-sidebar); padding: 40px 36px; max-width: 1100px; }
+.view { display: none; }
+.view.aktif { display: block; }
+
+.panel {
+  background: var(--putih); border: 1px solid var(--langit-200);
+  border-radius: 16px; padding: 22px; box-shadow: var(--bayangan);
+}
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; margin-bottom: 22px; }
+.stat {
+  background: var(--putih); border: 1px solid var(--langit-200); border-radius: 16px;
+  padding: 18px; box-shadow: var(--bayangan); display: flex; flex-direction: column;
+}
+.stat span { color: var(--abu); font-size: 0.9rem; }
+.stat strong { font-size: 1.4rem; }
+.stat.masuk strong { color: var(--masuk); }
+.stat.keluar strong { color: var(--keluar); }
+
+.dua-kolom { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+
+.bar-baris { margin-bottom: 12px; }
+.bar-label { display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 3px; }
+.bar-jalur { background: var(--langit-100); border-radius: 10px; height: 10px; overflow: hidden; }
+.bar-isi { background: var(--langit-500); height: 100%; border-radius: 10px; }
+
+.item { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--langit-100); flex-wrap: wrap; }
+.item:last-child { border-bottom: none; }
+.ikon { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; font-weight: bold; flex-shrink: 0; }
+.ikon.masuk { background: #ccfbf1; color: var(--masuk); }
+.ikon.keluar { background: #ffe4e8; color: var(--keluar); }
+.isi { flex: 1; min-width: 150px; display: flex; flex-direction: column; }
+.isi small { color: var(--abu); }
+.nominal { font-weight: bold; }
+.nominal.masuk { color: var(--masuk); }
+.nominal.keluar { color: var(--keluar); }
+.aksi { display: flex; gap: 6px; }
+
+.btn {
+  border: none; cursor: pointer; font: inherit; padding: 10px 22px; border-radius: 24px;
+  background: var(--langit-500); color: var(--putih); transition: transform 0.2s, background 0.2s;
+}
+.btn:hover { background: var(--langit-700); transform: translateY(-2px); }
+.btn.ghost { background: var(--langit-100); color: var(--langit-700); }
+.btn.ghost:hover { background: var(--langit-200); }
+.btn.kecil { padding: 4px 12px; font-size: 0.85rem; }
+.btn.danger, .btn.bahaya { background: var(--keluar); }
+.row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+
+.toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
+.toolbar input { flex: 1; min-width: 200px; }
+
+.form { max-width: 560px; display: flex; flex-direction: column; gap: 4px; }
+label { margin-top: 10px; font-weight: bold; }
+input, select, textarea {
+  font: inherit; width: 100%; padding: 10px 12px; color: var(--teks);
+  border: 1px solid var(--langit-200); border-radius: 10px; background: var(--langit-50);
+}
+.toolbar select { width: auto; }
+input.invalid { border-color: var(--keluar); }
+.error { color: var(--keluar); min-height: 1.2em; }
+
+.empty { text-align: center; padding: 30px 10px; color: var(--abu); }
+.empty .btn { margin: 12px 4px 0; }
+.prose p { margin-bottom: 14px; max-width: 60ch; }
+
+.toast {
+  position: fixed; bottom: 24px; right: 24px; z-index: 40;
+  background: var(--langit-700); color: var(--putih); padding: 12px 20px;
+  border-radius: 12px; box-shadow: var(--bayangan);
+}
+.toast[hidden] { display: none; }
+
+@media (max-width: 800px) {
+  .sidebar { transform: translateX(-100%); transition: transform 0.25s; }
+  .sidebar.buka { transform: translateX(0); }
+  .menu-toggle { display: block; }
+  .konten { margin-left: 0; padding: 70px 16px 30px; }
+  h1 { font-size: 1.5rem; }
+}
+@media (prefers-reduced-motion: reduce) { .sidebar, .btn { transition: none; } }

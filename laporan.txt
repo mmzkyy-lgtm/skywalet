@@ -1,0 +1,266 @@
+==========================================================
+LAPORAN TUGAS PEMROGRAMAN WEB
+SkyWallet - Catatan Uang Saku Mahasiswa
+==========================================================
+
+Nama        : Maulana Muhammad Zaki
+NIM         : 2406028
+Kelas/Prodi : Teknik Informatika - Institut Teknologi Garut
+
+
+----------------------------------------------------------
+1. INI APLIKASI APA SIH?
+----------------------------------------------------------
+SkyWallet itu web pencatat uang saku buat mahasiswa. Intinya
+kamu bisa nyatet duit masuk (uang saku, freelance) dan duit
+keluar (makan, transport, kuota), terus langsung kelihatan
+sisa saldo kamu berapa dan uangmu paling banyak habis di mana.
+
+Kenapa bikin ini? Soalnya anak kuliahan sering ngerasa "kok
+duit cepet banget abis ya?" padahal nggak tau perginya ke
+mana. Nah, SkyWallet bantu ngelacak itu tanpa ribet.
+
+Aturan tugasnya aku ikutin: murni HTML, CSS, dan JavaScript.
+Nggak pakai template, nggak pakai framework, nggak pakai
+database, dan bukan todo list. Data disimpan di LocalStorage
+browser.
+
+
+----------------------------------------------------------
+2. FITUR YANG BERJALAN
+----------------------------------------------------------
+- Total saldo: tampil di Dashboard dan juga di sidebar, jadi
+  kelihatan terus di semua menu dan otomatis update tiap data
+  berubah.
+- Dashboard: total saldo, total pemasukan, total pengeluaran,
+  jumlah transaksi, grafik batang pengeluaran per kategori,
+  dan 5 transaksi terbaru.
+- Tambah transaksi (judul, jenis, nominal, kategori, tanggal,
+  catatan) dengan validasi form.
+- Edit transaksi.
+- Hapus transaksi (ada konfirmasi dulu).
+- Cari transaksi berdasarkan judul (real-time pas ngetik).
+- Filter berdasarkan jenis (pemasukan/pengeluaran) dan
+  kategori.
+- Urutkan: terbaru, terlama, nominal terbesar, nominal
+  terkecil.
+- Tombol "Isi data contoh" buat nyobain aplikasinya.
+- Tombol "Hapus semua data" di halaman Tentang.
+- Empty state: ada pesan kalau data masih kosong.
+- Notifikasi kecil (toast) tiap berhasil simpan/hapus.
+- Responsive: di HP, sidebar jadi laci yang bisa digeser
+  lewat tombol menu.
+
+
+----------------------------------------------------------
+3. STRUKTUR FOLDER
+----------------------------------------------------------
+SkyWallet/
+  index.html  -> SATU-SATUNYA file HTML (semua halaman ada
+                 di sini)
+  style.css   -> tampilan (biru langit + putih, sidebar)
+  script.js   -> semua logika
+
+Di dalam index.html ada 4 "halaman" berupa <section>:
+Dashboard, Transaksi, Tambah Transaksi, dan Tentang. Navigasi
+ada di sidebar sebelah kiri. Pas menu diklik, JS cuma
+nampilin satu section dan nyembunyiin yang lain, jadi nggak
+pindah file dan nggak reload.
+
+
+----------------------------------------------------------
+4. KEBUTUHAN & TOOLS PENDUKUNG
+----------------------------------------------------------
+Software:
+- Visual Studio Code (buat nulis kode)
+- Browser modern (Chrome / Edge / Firefox)
+- Git & GitHub (buat commit dan upload tugas)
+- Opsional: ekstensi Live Server di VS Code. Tanpa itu juga
+  bisa, tinggal double-click index.html.
+
+Bahasa:
+- HTML       : kerangka dan isi halaman
+- CSS        : tampilan (warna biru langit & putih, sidebar,
+               kartu, responsive)
+- JavaScript : logika, interaksi, dan DOM
+
+Yang nggak dipakai: database, backend, login, framework, dan
+API eksternal. Internet juga nggak wajib, semua jalan offline.
+
+Spesifikasi minimal: laptop atau HP apa pun yang bisa buka
+browser modern. Ringan banget.
+
+
+----------------------------------------------------------
+5. CARA KERJA APLIKASI (ALURNYA)
+----------------------------------------------------------
+a) Data = array of object
+   Tiap transaksi itu satu object:
+   { id, judul, jenis, nominal, kategori, tanggal, catatan }
+   "jenis" isinya "masuk" atau "keluar". Id-nya pakai
+   Date.now() biar unik. Semua object dikumpulin di satu
+   array.
+
+b) LocalStorage = "laci" di browser
+   LocalStorage cuma bisa nyimpen teks. Jadi:
+   - Nyimpen : JSON.stringify(array) -> teks
+   - Ngambil : JSON.parse(teks) -> array lagi
+   Makanya data nggak hilang walau di-refresh atau browser
+   ditutup. Datanya cuma ada di browser kamu sendiri.
+
+c) Pindah "halaman" tanpa pindah file
+   Fungsi tampilView(nama) ngecek semua <section class="view">.
+   Yang id-nya cocok dikasih class "aktif" (tampil), sisanya
+   disembunyiin lewat CSS (display: none).
+
+d) Alur nambah transaksi
+   1. Isi form di menu "Tambah Transaksi".
+   2. Pas klik Simpan, event "submit" ketangkep JS.
+      e.preventDefault() mencegah halaman reload.
+   3. Validasi: judul nggak boleh kosong, nominal harus lebih
+      dari 0, tanggal harus diisi. Kalau salah, muncul pesan
+      error merah di bawah kolom.
+   4. Kalau lolos, object baru dimasukin ke array, disimpan
+      ke LocalStorage, lalu pindah ke menu Transaksi.
+
+e) Hitung dashboard
+   - Total pemasukan & pengeluaran: .filter() per jenis,
+     lalu .reduce() buat jumlahin nominal.
+   - Total saldo = pemasukan - pengeluaran. Angkanya juga
+     dipasang di sidebar lewat fungsi perbaruiSaldo(), yang
+     dipanggil tiap kali data disimpan, dihapus, atau
+     halaman dibuka.
+   - Per kategori: loop data pengeluaran, nambahin ke object
+     { kategori: total }, lalu diurutin. Lebar tiap batang
+     dihitung dari persentase terhadap kategori terbesar.
+
+f) Cari, filter, urutkan
+   Tiap kamu ngetik atau ganti dropdown, JS ngambil data,
+   nyaring pakai .filter() (judul dicocokin pakai
+   toLowerCase().includes()), ngurutin pakai .sort(), lalu
+   nampilin ulang daftar.
+
+g) Edit & hapus
+   - Edit: tombol Edit nyari transaksi lewat id, ngisi form
+     pakai data lamanya, lalu form pindah ke mode "Edit".
+     Pas disimpan, data lama diganti.
+   - Hapus: confirm() dulu. Kalau OK, transaksi dibuang dari
+     array pakai .filter(), lalu disimpan lagi.
+
+
+----------------------------------------------------------
+6. KONSEP DOM DI APLIKASI INI
+----------------------------------------------------------
+Apa itu DOM?
+DOM (Document Object Model) itu cara browser "menerjemahkan"
+file HTML jadi struktur pohon berisi objek. Tiap tag (<div>,
+<button>, <section>, dst) jadi satu "node". JavaScript bisa
+nyentuh node-node ini buat baca, ubah, tambah, atau hapus isi
+halaman tanpa reload. Makanya tampilan bisa berubah langsung
+begitu kita klik atau ngetik.
+
+Cara kerjanya di SkyWallet (lengkap sama contoh dari kode):
+
+1) Milih elemen
+   const form = document.querySelector("#form-transaksi");
+   -> JS "nangkep" form berdasarkan id-nya.
+   document.querySelectorAll(".view") nangkep SEMUA section
+   halaman sekaligus.
+
+2) Ngubah isi elemen
+   document.querySelector("#stat-saldo").textContent =
+   rupiah(masuk - keluar);
+   -> angka saldo di Dashboard berubah.
+   wadah.innerHTML = hasil.map(...).join("");
+   -> daftar transaksi dibangun dari data, lalu dimasukin ke
+   halaman.
+
+3) Bikin elemen baru
+   const div = document.createElement("div");
+   -> dipakai di fungsi esc() buat "membersihkan" teks dari
+   user, biar tag HTML yang diketik nggak ikut jalan.
+
+4) Ngubah class & atribut (ini yang bikin pindah "halaman")
+   v.classList.toggle("aktif", v.id === "view-" + nama);
+   -> section yang cocok jadi tampil, yang lain sembunyi.
+   Sidebar di HP dibuka/ditutup pakai
+   sidebar.classList.toggle("buka"). Kolom form yang salah
+   dikasih class "invalid" biar berbingkai merah.
+   Style batang kategori juga diatur lewat DOM:
+   style="width: ...%".
+
+5) Event listener
+   cari.addEventListener("input", renderDaftar);
+   form.addEventListener("submit", ...);
+   -> JS "nungguin" user ngetik, klik, atau submit, lalu
+   jalanin fungsi yang sesuai.
+
+6) Event delegation
+   Daftar transaksi dibuat ulang tiap data berubah, jadi
+   tombol Edit/Hapus di dalamnya juga dibuat ulang. Daripada
+   pasang listener ke tiap tombol, aku pasang SATU listener di
+   document, lalu cek e.target.closest("[data-edit]") atau
+   closest("[data-hapus]"). Tombol baru otomatis ikut
+   berfungsi.
+
+7) Notifikasi (toast)
+   Elemen #toast dimunculin lewat atribut hidden = false,
+   lalu disembunyiin lagi 2,5 detik kemudian pakai
+   setTimeout.
+
+Intinya: HTML cuma kerangka, lalu JS lewat DOM yang ngisi
+dan ngatur isinya berdasarkan data di LocalStorage.
+
+
+----------------------------------------------------------
+7. CARA MENJALANKAN
+----------------------------------------------------------
+1. Ekstrak folder SkyWallet (kalau bentuknya zip).
+2. Buka folder di VS Code.
+3. Double-click index.html, atau klik kanan -> Open with
+   Live Server.
+4. Klik "Isi data contoh" buat langsung lihat hasilnya, atau
+   mulai dari menu "Tambah Transaksi".
+5. Buka Console (F12): harusnya nggak ada error merah.
+
+
+----------------------------------------------------------
+8. OUTPUT / HASIL APLIKASI
+----------------------------------------------------------
+Tampilan
+- Warna biru langit dan putih. Navbar ada di sisi kiri,
+  tersusun dari atas ke bawah, dan di bagian bawah sidebar
+  ada kotak Total saldo dan nama serta NIM pembuat.
+- Tidak ada mode gelap/terang.
+
+Dashboard
+- Empat kartu ringkasan (saldo, pemasukan, pengeluaran,
+  jumlah transaksi), batang pengeluaran per kategori, dan 5
+  transaksi terbaru. Pemasukan berwarna hijau-tosca,
+  pengeluaran berwarna merah muda.
+
+Transaksi
+- Daftar transaksi lengkap dengan kolom cari, filter jenis,
+  filter kategori, dan urutan. Tiap baris punya tombol Edit
+  dan Hapus.
+
+Tambah Transaksi
+- Form dengan validasi. Kalau judul kosong, nominal 0, atau
+  tanggal belum diisi, muncul pesan error.
+
+Tentang
+- Penjelasan singkat aplikasi, nama pembuat, dan tombol
+  "Hapus semua data".
+
+
+----------------------------------------------------------
+9. KETERBATASAN & CATATAN
+----------------------------------------------------------
+- Data cuma tersimpan di browser dan perangkat yang dipakai.
+  Ganti browser atau hapus data situs, datanya ikut hilang.
+- Nggak ada login, jadi siapa pun yang pakai browser yang
+  sama bisa lihat isinya.
+- Nggak ada fitur ekspor/impor data.
+
+
+==========================================================

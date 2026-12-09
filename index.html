@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkyWallet - Catatan Uang Saku Mahasiswa</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <button id="btn-menu" class="menu-toggle" type="button" aria-label="Buka menu">&#9776;</button>
+
+  <aside id="sidebar" class="sidebar">
+    <div class="brand">
+      <span class="brand-nama">SkyWallet</span>
+      <small>Catatan uang saku mahasiswa</small>
+    </div>
+
+    <nav id="menu">
+      <button class="nav-btn aktif" data-view="dashboard" type="button">&#127968; Dashboard</button>
+      <button class="nav-btn" data-view="transaksi" type="button">&#128184; Transaksi</button>
+      <button class="nav-btn" data-view="tambah" type="button">&#10133; Tambah Transaksi</button>
+      <button class="nav-btn" data-view="tentang" type="button">&#8505;&#65039; Tentang</button>
+    </nav>
+
+    <div class="saldo-box">
+      <span>Total saldo</span>
+      <strong id="saldo-sidebar">Rp 0</strong>
+    </div>
+
+    <div class="profil">
+      <strong>Maulana Muhammad Zaki</strong>
+      <span>NIM 2406028</span>
+      <span>Teknik Informatika - ITG</span>
+    </div>
+  </aside>
+
+  <main class="konten">
+
+    <section id="view-dashboard" class="view aktif">
+      <h1>Dashboard</h1>
+      <p class="sub" id="salam"></p>
+
+      <div class="stats">
+        <div class="stat"><span>Total saldo</span><strong id="stat-saldo">Rp 0</strong></div>
+        <div class="stat masuk"><span>Total pemasukan</span><strong id="stat-masuk">Rp 0</strong></div>
+        <div class="stat keluar"><span>Total pengeluaran</span><strong id="stat-keluar">Rp 0</strong></div>
+        <div class="stat"><span>Jumlah transaksi</span><strong id="stat-jumlah">0</strong></div>
+      </div>
+
+      <div class="dua-kolom">
+        <div class="panel">
+          <h2>Pengeluaran per kategori</h2>
+          <div id="bar-kategori"></div>
+        </div>
+        <div class="panel">
+          <h2>Transaksi terbaru</h2>
+          <div id="terbaru"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-transaksi" class="view">
+      <h1>Transaksi</h1>
+      <div class="toolbar">
+        <input type="search" id="cari" placeholder="Cari judul transaksi...">
+        <select id="filter-jenis">
+          <option value="">Semua jenis</option>
+          <option value="masuk">Pemasukan</option>
+          <option value="keluar">Pengeluaran</option>
+        </select>
+        <select id="filter-kategori"><option value="">Semua kategori</option></select>
+        <select id="urutan">
+          <option value="baru">Terbaru dulu</option>
+          <option value="lama">Terlama dulu</option>
+          <option value="besar">Nominal terbesar</option>
+          <option value="kecil">Nominal terkecil</option>
+        </select>
+      </div>
+      <div id="daftar" class="panel"></div>
+    </section>
+
+    <section id="view-tambah" class="view">
+      <h1 id="judul-form">Tambah Transaksi</h1>
+      <form id="form-transaksi" class="form panel" novalidate>
+        <label for="judul">Judul transaksi</label>
+        <input type="text" id="judul" maxlength="60" placeholder="Contoh: Makan siang di kantin">
+        <small class="error" id="err-judul"></small>
+
+        <label for="jenis">Jenis</label>
+        <select id="jenis">
+          <option value="keluar">Pengeluaran</option>
+          <option value="masuk">Pemasukan</option>
+        </select>
+
+        <label for="nominal">Nominal (Rp)</label>
+        <input type="number" id="nominal" min="0" placeholder="Contoh: 15000">
+        <small class="error" id="err-nominal"></small>
+
+        <label for="kategori">Kategori</label>
+        <select id="kategori"></select>
+
+        <label for="tanggal">Tanggal</label>
+        <input type="date" id="tanggal">
+        <small class="error" id="err-tanggal"></small>
+
+        <label for="catatan">Catatan (opsional)</label>
+        <textarea id="catatan" rows="3" maxlength="120"></textarea>
+
+        <div class="row">
+          <button type="submit" class="btn" id="btn-simpan">Simpan</button>
+          <button type="reset" class="btn ghost" id="btn-reset">Reset</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="view-tentang" class="view">
+      <div class="panel prose">
+        <h1>Tentang SkyWallet</h1>
+        <p>SkyWallet itu pencatat uang saku buat mahasiswa. Catat pemasukan dan pengeluaran, lihat sisa saldo, dan cek uangmu paling banyak habis di kategori apa.</p>
+        <p>Nggak ada akun dan nggak ada server. Semua data disimpan di browser kamu lewat LocalStorage, jadi aman dari refresh.</p>
+        <p>Dibuat dengan HTML, CSS, dan JavaScript murni tanpa framework.</p>
+        <p>Dibuat oleh <strong>Maulana Muhammad Zaki</strong> (NIM 2406028), Teknik Informatika - Institut Teknologi Garut, sebagai tugas praktikum Pemrograman Web.</p>
+        <button type="button" class="btn danger" id="btn-hapus-semua">Hapus semua data</button>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="toast" class="toast" hidden></div>
+  <script src="script.js"></script>
+</body>
+</html>
